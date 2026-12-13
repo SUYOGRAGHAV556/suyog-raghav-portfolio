@@ -1,6 +1,7 @@
 /* Suyog Raghav portfolio: vanilla JS */
 (() => {
   'use strict';
+  document.documentElement.classList.add('js');
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,27 +11,55 @@
 
   /* Mobile menu */
   const burger = $('#burger'), menu = $('#menu');
+  const nav = $('#nav');
   const setMenu = open => {
     menu.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', open);
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   };
   burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  $('.logo').addEventListener('click', () => setMenu(false));
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('pointerdown', e => {
+    if (menu.classList.contains('open') && !nav.contains(e.target)) setMenu(false);
+  });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) {
+      setMenu(false);
+      burger.focus();
+    }
+  });
   addEventListener('resize', () => { if (innerWidth > 860) setMenu(false); });
 
-  /* Nav border on scroll */
-  const nav = $('#nav');
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const progress = $('#reading-progress');
+  const backToTop = $('.back-to-top');
+  let lastProgress = -1;
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 10);
+    const scrollable = document.documentElement.scrollHeight - innerHeight;
+    const value = scrollable > 0 ? Math.round((scrollY / scrollable) * 100) : 0;
+    if (value !== lastProgress) {
+      progress.style.transform = `scaleX(${value / 100})`;
+      progress.setAttribute('aria-valuenow', value);
+      lastProgress = value;
+    }
+    backToTop.classList.toggle('visible', scrollY > 500);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
 
   /* Active section tracking */
   const links = $$('.menu li a');
   const spy = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
-      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      links.forEach(a => {
+        const active = a.getAttribute('href') === '#' + e.target.id;
+        a.classList.toggle('active', active);
+        if (active) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main section[id]').forEach(s => spy.observe(s));
@@ -40,6 +69,27 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: .12 });
   $$('.reveal').forEach(el => io.observe(el));
+
+  /* Card spotlight follows the cursor */
+  $$('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const b = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - b.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - b.top) + 'px');
+  }));
+
+  /* Theme switcher (optional: delete once you pick a palette and set data-theme on <html>) */
+  const metaTheme = $('meta[name="theme-color"]');
+  const bgs = { dusk: '#0A0E1C', mint: '#0A0E0F', ember: '#03191F' };
+  const applyTheme = t => {
+    document.documentElement.dataset.theme = t;
+    metaTheme.content = bgs[t];
+    $$('.theme-switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  };
+  try { const saved = localStorage.getItem('theme'); if (bgs[saved]) applyTheme(saved); } catch (e) {}
+  $$('.theme-switch button').forEach(b => b.addEventListener('click', () => {
+    applyTheme(b.dataset.t);
+    try { localStorage.setItem('theme', b.dataset.t); } catch (e) {}
+  }));
 
   /* Role-changing text */
   const roleEl = $('#role');
