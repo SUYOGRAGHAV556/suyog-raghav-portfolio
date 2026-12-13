@@ -8,10 +8,10 @@
 
 /* ---------- Palettes ---------- */
 :root,
-:root[data-theme="dusk"]{      /* 1. Dusk — matches your portrait (indigo sky + coral horizon) */
-  --bg:#0A0E1C; --bg-2:#11172A; --bg-3:#182038;
-  --text:#EEF0FA; --muted:#A9AFC8;
-  --accent:#FF8A5B; --accent-2:#9A8BFF; --ink:#1A0E08;
+:root[data-theme="dusk"]{      /* 1. Midnight Black + Electric Cobalt */
+  --bg:#05070D; --bg-2:#0C1220; --bg-3:#121B31;
+  --text:#F2F5FF; --muted:#A9B6D0;
+  --accent:#2563EB; --accent-2:#64A5FF; --ink:#FFFFFF;
 }
 :root[data-theme="mint"]{      /* 2. Terminal Mint — clean, technical, GitHub-dark feel */
   --bg:#0A0E0F; --bg-2:#111819; --bg-3:#182224;
@@ -191,7 +191,7 @@ h3{font-size:1.25rem;letter-spacing:-.02em}
 .theme-switch button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line-2);cursor:pointer;transition:transform .2s,border-color .2s}
 .theme-switch button:hover{transform:scale(1.12)}
 .theme-switch button[aria-pressed="true"]{border-color:var(--text)}
-.theme-switch [data-t="dusk"]{background:linear-gradient(135deg,#0A0E1C 50%,#FF8A5B 50%)}
+.theme-switch [data-t="dusk"]{background:linear-gradient(135deg,#05070D 50%,#2563EB 50%)}
 .theme-switch [data-t="mint"]{background:linear-gradient(135deg,#0A0E0F 50%,#3EE0A0 50%)}
 .theme-switch [data-t="ember"]{background:linear-gradient(135deg,#03191F 50%,#FFB23E 50%)}
 .back-to-top{position:fixed;left:16px;bottom:16px;z-index:40;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-2);border-radius:50%;background:var(--bg-2);color:var(--text);font-size:1.35rem;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,visibility .2s,transform .2s,border-color .2s}

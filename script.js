@@ -79,7 +79,7 @@
 
   /* Theme switcher (optional: delete once you pick a palette and set data-theme on <html>) */
   const metaTheme = $('meta[name="theme-color"]');
-  const bgs = { dusk: '#0A0E1C', mint: '#0A0E0F', ember: '#03191F' };
+  const bgs = { dusk: '#05070D', mint: '#0A0E0F', ember: '#03191F' };
   const applyTheme = t => {
     document.documentElement.dataset.theme = t;
     metaTheme.content = bgs[t];
