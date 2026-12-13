@@ -115,10 +115,6 @@ h3{font-size:1.25rem;letter-spacing:-.02em}
 .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;transition:transform .8s ease}
 .portrait:hover .frame img{transform:scale(1.04)}
 .portrait::before{content:"";position:absolute;width:120%;aspect-ratio:1;left:-10%;top:4%;z-index:-1;border-radius:50%;background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 60%,var(--accent));filter:blur(70px);opacity:.28}
-.badge{position:absolute;left:-1.6rem;bottom:2.4rem;background:var(--bg-2);color:var(--text);font-family:var(--font-mono);font-size:.82rem;padding:.55rem 1rem;border-radius:12px;border:1px solid var(--line-2);box-shadow:0 14px 30px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite}
-.badge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:.55rem;box-shadow:0 0 10px var(--accent)}
-.badge-2{left:auto;right:-1.4rem;bottom:auto;top:3rem;animation-delay:-2.5s;color:var(--accent)}
-.badge-2::before{display:none}
 
 /* ---------- Sections ---------- */
 .section{padding:clamp(4.5rem,9vw,7.5rem) 0}
@@ -179,8 +175,6 @@ h3{font-size:1.25rem;letter-spacing:-.02em}
 .cta h2{max-width:18ch;margin-inline:auto}
 .cta .sub{margin:0 auto 2.2rem}
 .cta .actions{justify-content:center}
-.mail{display:inline-block;margin-top:1.8rem;font-family:var(--font-mono);font-size:.9rem;color:var(--muted);border-bottom:1px dashed var(--line-2);padding-bottom:2px;transition:color .25s,border-color .25s}
-.mail:hover{color:var(--accent);border-color:var(--accent)}
 
 /* Footer */
 .footer{padding:2.4rem 0 1.4rem;border-top:1px solid var(--line)}
@@ -215,7 +209,6 @@ html.js .hero-text>*,html.js .portrait{opacity:0;animation:rise .9s ease forward
 .portrait{animation-delay:.25s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes blink{50%{opacity:0}}
-@keyframes float{50%{transform:translateY(-8px)}}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1024px){
@@ -232,7 +225,6 @@ html.js .hero-text>*,html.js .portrait{opacity:0;animation:rise .9s ease forward
   .hero-grid{grid-template-columns:1fr}
   .portrait{order:-1;width:min(70%,300px)}
   .hero{padding-top:calc(var(--nav-h) + 2.4rem)}
-  .badge{left:-.6rem}.badge-2{right:-.6rem}
 }
 @media (max-width:640px){
   .projects,.skills,.focus{grid-template-columns:1fr}
