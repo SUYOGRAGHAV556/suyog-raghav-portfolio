@@ -14,9 +14,7 @@ Then visit `http://localhost:8080`.
 
 ## Features
 
-- Midnight Black and Electric Cobalt, Terminal Mint, and Petrol Gold themes, with the selected palette saved in the browser.
+- A fixed Midnight Black and Electric Cobalt color palette.
 - Responsive navigation, section tracking, scroll progress, and a back-to-top link.
 - Reduced-motion support and keyboard-accessible controls.
 - Project, skills, learning, and contact sections.
-
-The default palette is Midnight Black and Electric Cobalt, set with `data-theme="dusk"` on the `<html>` element in `index.html`.

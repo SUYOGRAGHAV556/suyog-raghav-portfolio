@@ -1,27 +1,13 @@
 /* =========================================================
    Suyog Raghav portfolio — enhanced
    Fonts: Bricolage Grotesque (headings) · Manrope (body) · JetBrains Mono (labels)
-   Three palettes switchable via <html data-theme="dusk|mint|ember">.
-   To lock one in: set data-theme on <html> in index.html and delete the
-   .theme-switch markup + the "Theme switcher" block in script.js.
    ========================================================= */
 
-/* ---------- Palettes ---------- */
-:root,
-:root[data-theme="dusk"]{      /* 1. Midnight Black + Electric Cobalt */
+/* ---------- Palette ---------- */
+:root{
   --bg:#05070D; --bg-2:#0C1220; --bg-3:#121B31;
   --text:#F2F5FF; --muted:#A9B6D0;
   --accent:#2563EB; --accent-2:#64A5FF; --ink:#FFFFFF;
-}
-:root[data-theme="mint"]{      /* 2. Terminal Mint — clean, technical, GitHub-dark feel */
-  --bg:#0A0E0F; --bg-2:#111819; --bg-3:#182224;
-  --text:#E8F1EE; --muted:#9DB0AB;
-  --accent:#3EE0A0; --accent-2:#5CC8FF; --ink:#03140D;
-}
-:root[data-theme="ember"]{     /* 3. Petrol Gold — a deeper, richer take on your current look */
-  --bg:#03191F; --bg-2:#072730; --bg-3:#0B3440;
-  --text:#FFF4E2; --muted:#A9C0C2;
-  --accent:#FFB23E; --accent-2:#3CCFC0; --ink:#1E1300;
 }
 :root{
   --line:color-mix(in srgb,var(--text) 13%,transparent);
@@ -186,14 +172,6 @@ h3{font-size:1.25rem;letter-spacing:-.02em}
 .foot ul a{color:var(--muted);transition:color .25s}.foot ul a:hover{color:var(--accent)}
 .copy{text-align:center;margin-top:2rem;color:var(--muted);font-family:var(--font-mono);font-size:.76rem}
 
-/* Theme switcher (optional — remove once you pick a palette) */
-.theme-switch{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:.4rem;padding:.4rem .5rem .4rem .8rem;border-radius:999px;background:color-mix(in srgb,var(--bg-2) 90%,transparent);border:1px solid var(--line-2);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:.7rem;color:var(--muted);box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.theme-switch button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line-2);cursor:pointer;transition:transform .2s,border-color .2s}
-.theme-switch button:hover{transform:scale(1.12)}
-.theme-switch button[aria-pressed="true"]{border-color:var(--text)}
-.theme-switch [data-t="dusk"]{background:linear-gradient(135deg,#05070D 50%,#2563EB 50%)}
-.theme-switch [data-t="mint"]{background:linear-gradient(135deg,#0A0E0F 50%,#3EE0A0 50%)}
-.theme-switch [data-t="ember"]{background:linear-gradient(135deg,#03191F 50%,#FFB23E 50%)}
 .back-to-top{position:fixed;left:16px;bottom:16px;z-index:40;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-2);border-radius:50%;background:var(--bg-2);color:var(--text);font-size:1.35rem;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,visibility .2s,transform .2s,border-color .2s}
 .back-to-top.visible{opacity:1;visibility:visible;transform:none}
 .back-to-top:hover{border-color:var(--accent);color:var(--accent)}
@@ -233,7 +211,6 @@ html.js .hero-text>*,html.js .portrait{opacity:0;animation:rise .9s ease forward
   .actions .btn{width:100%;justify-content:center}
   .stats li{padding:.8rem 1rem;flex:1}
   .stats b{font-size:1.5rem}
-  .theme-switch span{display:none}
 }
 @media (max-width:420px){
   .wrap{width:min(100% - 2rem,1160px)}

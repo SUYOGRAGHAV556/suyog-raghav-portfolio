@@ -77,20 +77,6 @@
     c.style.setProperty('--my', (e.clientY - b.top) + 'px');
   }));
 
-  /* Theme switcher (optional: delete once you pick a palette and set data-theme on <html>) */
-  const metaTheme = $('meta[name="theme-color"]');
-  const bgs = { dusk: '#05070D', mint: '#0A0E0F', ember: '#03191F' };
-  const applyTheme = t => {
-    document.documentElement.dataset.theme = t;
-    metaTheme.content = bgs[t];
-    $$('.theme-switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
-  };
-  try { const saved = localStorage.getItem('theme'); if (bgs[saved]) applyTheme(saved); } catch (e) {}
-  $$('.theme-switch button').forEach(b => b.addEventListener('click', () => {
-    applyTheme(b.dataset.t);
-    try { localStorage.setItem('theme', b.dataset.t); } catch (e) {}
-  }));
-
   /* Role-changing text */
   const roleEl = $('#role');
   const roles = ['Software Developer', 'Backend Developer', 'AI Enthusiast', 'Computer Engineering Student'];
