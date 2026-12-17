@@ -97,7 +97,7 @@ h3{font-size:1.25rem;letter-spacing:-.02em}
 .stats span{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
 .portrait{position:relative;justify-self:center;width:min(100%,360px)}
-.frame{aspect-ratio:4/5;border-radius:999px 999px 30px 30px;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 40px 80px -20px rgba(0,0,0,.6),0 0 0 8px color-mix(in srgb,var(--bg-2) 80%,transparent),0 0 0 9px var(--line)}
+.frame{aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 40px 80px -20px rgba(0,0,0,.6),0 0 0 8px color-mix(in srgb,var(--bg-2) 80%,transparent),0 0 0 9px var(--line)}
 .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;transition:transform .8s ease}
 .portrait:hover .frame img{transform:scale(1.04)}
 .portrait::before{content:"";position:absolute;width:120%;aspect-ratio:1;left:-10%;top:4%;z-index:-1;border-radius:50%;background:conic-gradient(from 200deg,var(--accent),var(--accent-2),transparent 60%,var(--accent));filter:blur(70px);opacity:.28}
