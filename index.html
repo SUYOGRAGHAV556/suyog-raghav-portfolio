@@ -15,10 +15,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/temple-night/threeui.css">
+<script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/temple-night/three.module.js"
+    }
+  }
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+<div class="world-backdrop" aria-hidden="true">
+  <div class="temple-night-scene" data-state="loading">
+    <canvas class="temple-night-canvas" aria-label="Interactive Kage mountain temple world after dark"></canvas>
+  </div>
+</div>
 
 <header class="nav" id="nav">
   <a class="logo" href="#home" aria-label="Suyog Raghav, home"><img src="assets/portfolio-logo.png" alt="Suyog Raghav logo" width="36" height="36"></a>
@@ -197,5 +210,6 @@
 <a class="back-to-top" href="#home" aria-label="Back to top" title="Back to top">↑</a>
 
 <script src="script.js"></script>
+<script type="module" src="temple-night.js"></script>
 </body>
 </html>
