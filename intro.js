@@ -9,6 +9,7 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const enterButton = overlay.querySelector(".ink-intro__enter-button");
   const openingTrack = overlay.querySelector("#opening-music");
+  const openingVolume = 0.6;
   const previousOverflow = document.body.style.overflow;
   let finished = false;
   let finishTimer = null;
@@ -40,7 +41,7 @@
     overlay.classList.add("is-playing");
 
     if (openingTrack) {
-      openingTrack.volume = 0.32;
+      openingTrack.volume = openingVolume;
       openingTrack.play().catch((error) => {
         console.error("Could not play the opening music.", error);
       });
@@ -50,7 +51,7 @@
         if (finished) return;
         const elapsed = performance.now() - fadeStart;
         if (elapsed >= 0) {
-          openingTrack.volume = Math.max(0, 0.32 * (1 - elapsed / 1000));
+          openingTrack.volume = Math.max(0, openingVolume * (1 - elapsed / 1000));
         }
         if (elapsed < 1000) requestAnimationFrame(fade);
       };
