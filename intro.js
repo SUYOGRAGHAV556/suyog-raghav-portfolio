@@ -9,7 +9,7 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const enterButton = overlay.querySelector(".ink-intro__enter-button");
   const openingTrack = overlay.querySelector("#opening-music");
-  const openingVolume = 0.6;
+  const openingVolume = 1;
   const previousOverflow = document.body.style.overflow;
   let finished = false;
   let finishTimer = null;
