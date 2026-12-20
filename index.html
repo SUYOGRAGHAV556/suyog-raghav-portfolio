@@ -13,7 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="intro.css">
 <link rel="stylesheet" href="assets/temple-night/threeui.css">
 <script type="importmap">
   {
@@ -24,6 +26,72 @@
 </script>
 </head>
 <body>
+<div class="ink-intro" id="ink-intro" role="dialog" aria-modal="true" aria-label="Intro animation">
+  <svg class="ink-intro__grain" aria-hidden="true">
+    <filter id="introPaperNoise">
+      <feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" seed="8"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .09"/></feComponentTransfer>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#introPaperNoise)"/>
+  </svg>
+
+  <button class="ink-intro__control ink-intro__mute" type="button" aria-label="Mute audio" aria-pressed="false">
+    <span aria-hidden="true">♪</span><span class="ink-intro__control-text">Mute</span>
+  </button>
+  <button class="ink-intro__control ink-intro__skip" type="button">Skip</button>
+
+  <div class="ink-intro__enter" id="ink-intro-enter">
+    <span class="ink-intro__seal" aria-hidden="true">忍</span>
+    <button class="ink-intro__enter-button" type="button" autofocus>
+      <span>Click to enter</span>
+      <i aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="ink-intro__art" aria-hidden="true">
+    <div class="ink-intro__drop"></div>
+    <div class="ink-intro__ripple ink-intro__ripple--one"></div>
+    <div class="ink-intro__ripple ink-intro__ripple--two"></div>
+
+    <svg class="ink-intro__wash" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="washBleed" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur"/>
+          <feColorMatrix in="blur" type="matrix"
+            values="1 0 0 0 0
+                    0 1 0 0 0
+                    0 0 1 0 0
+                    0 0 0 24 -11" result="goo"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".008 .018" numOctaves="3" seed="27" result="noise"/>
+          <feDisplacementMap in="goo" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="B"/>
+        </filter>
+        <filter id="washSoft" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur stdDeviation="4"/>
+        </filter>
+      </defs>
+      <path class="ink-intro__mountain ink-intro__mountain--back" filter="url(#washBleed)"
+        d="M-120 760 C-20 650 50 590 150 610 C225 625 260 510 350 548 C440 586 470 390 590 454 C680 502 710 580 790 532 C890 472 940 560 1020 500 C1120 424 1200 560 1280 530 C1370 494 1440 560 1560 430 L1560 900 L-120 900 Z"/>
+      <path class="ink-intro__mountain ink-intro__mountain--middle" filter="url(#washBleed)"
+        d="M-120 820 C10 710 80 684 160 704 C255 728 300 625 390 650 C485 676 520 535 638 608 C745 674 790 630 872 608 C970 582 1028 650 1110 590 C1210 518 1300 630 1420 584 C1480 560 1530 600 1560 548 L1560 900 L-120 900 Z"/>
+      <path class="ink-intro__mountain ink-intro__mountain--front" filter="url(#washBleed)"
+        d="M-120 860 C20 810 110 748 210 780 C330 818 360 696 470 734 C580 772 620 640 740 710 C850 775 930 688 1040 714 C1160 744 1210 650 1320 676 C1420 700 1480 640 1560 624 L1560 900 L-120 900 Z"/>
+      <g class="ink-intro__mist">
+        <rect x="-180" y="610" width="520" height="42" rx="21" fill="#9a9a94" opacity=".34" filter="url(#washSoft)"/>
+        <rect x="270" y="590" width="620" height="34" rx="17" fill="#b1b1aa" opacity=".28" filter="url(#washSoft)"/>
+        <rect x="840" y="640" width="560" height="46" rx="23" fill="#a2a39d" opacity=".25" filter="url(#washSoft)"/>
+      </g>
+    </svg>
+
+    <div class="ink-intro__wash-bloom"></div>
+  </div>
+
+  <div class="ink-intro__title" aria-label="Suyog Raghav">
+    <span>Suyog</span>
+    <span>Raghav</span>
+  </div>
+  <div class="ink-intro__hanko" aria-hidden="true">S</div>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <div class="world-backdrop" aria-hidden="true">
@@ -259,5 +327,6 @@
 
 <script src="script.js"></script>
 <script type="module" src="temple-night.js"></script>
+<script src="intro.js"></script>
 </body>
 </html>
