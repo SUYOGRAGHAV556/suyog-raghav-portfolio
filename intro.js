@@ -195,18 +195,18 @@
       });
 
       // Fade the backing track out with the ink wash during the final second.
-      const fadeStart = performance.now() + 3000;
+      const fadeStart = performance.now() + 4800;
       const fade = () => {
         if (finished || muted) return;
         const elapsed = performance.now() - fadeStart;
         if (elapsed >= 0) {
-          openingTrack.volume = Math.max(0, 0.32 * (1 - elapsed / 900));
+          openingTrack.volume = Math.max(0, 0.32 * (1 - elapsed / 1000));
         }
-        if (elapsed < 900) requestAnimationFrame(fade);
+        if (elapsed < 1000) requestAnimationFrame(fade);
       };
-      setTimeout(() => requestAnimationFrame(fade), 3000);
+      setTimeout(() => requestAnimationFrame(fade), 4800);
     }
-    finishTimer = setTimeout(finish, 4100);
+    finishTimer = setTimeout(finish, 6200);
   };
 
   muteButton.addEventListener("click", () => {
