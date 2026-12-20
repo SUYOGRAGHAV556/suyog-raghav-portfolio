@@ -82,32 +82,6 @@
   opacity: .88;
 }
 
-.ink-intro__control {
-  position: absolute;
-  z-index: 30;
-  top: 18px;
-  min-height: 42px;
-  border: 1px solid rgba(17,17,15,.18);
-  background: rgba(244,239,230,.72);
-  color: var(--intro-ink);
-  font-family: "Yuji Syuku", Georgia, serif;
-  cursor: pointer;
-  backdrop-filter: blur(4px);
-}
-
-.ink-intro__mute {
-  right: 82px;
-  display: flex;
-  align-items: center;
-  gap: .4rem;
-  padding: 0 .75rem;
-}
-
-.ink-intro__skip {
-  right: 18px;
-  padding: 0 .8rem;
-}
-
 .ink-intro__art {
   position: absolute;
   inset: 0;
@@ -363,9 +337,6 @@
 }
 
 @media (max-width: 640px) {
-  .ink-intro__mute { right: 74px; }
-  .ink-intro__control-text { display: none; }
-  .ink-intro__mute { width: 42px; justify-content: center; padding: 0; }
   .ink-intro__title {
     top: 38%;
     flex-direction: column;
