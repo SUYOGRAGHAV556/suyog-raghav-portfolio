@@ -7,8 +7,6 @@
 
   const STORAGE_KEY = "suyog-ink-intro-seen";
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const enter = document.getElementById("ink-intro-enter");
-  const enterButton = overlay.querySelector(".ink-intro__enter-button");
   const muteButton = overlay.querySelector(".ink-intro__mute");
   const skipButton = overlay.querySelector(".ink-intro__skip");
   const previousOverflow = document.body.style.overflow;
@@ -182,9 +180,8 @@
     synthBreath(now + 2.0);
   };
 
-  const startIntro = async () => {
+  const startIntro = () => {
     if (overlay.classList.contains("is-playing")) return;
-    await startAudio();
     overlay.classList.add("is-playing");
     finishTimer = setTimeout(finish, 4100);
   };
@@ -201,5 +198,5 @@
   });
 
   skipButton.addEventListener("click", () => finish());
-  enterButton.addEventListener("click", startIntro, { once: true });
+  requestAnimationFrame(() => requestAnimationFrame(startIntro));
 })();
