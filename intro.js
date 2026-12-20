@@ -9,6 +9,7 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const muteButton = overlay.querySelector(".ink-intro__mute");
   const skipButton = overlay.querySelector(".ink-intro__skip");
+  const openingTrack = overlay.querySelector("#opening-music");
   const previousOverflow = document.body.style.overflow;
   let audioContext = null;
   let masterGain = null;
@@ -21,6 +22,10 @@
     finished = true;
     if (finishTimer) clearTimeout(finishTimer);
     document.body.style.overflow = previousOverflow;
+    if (openingTrack) {
+      openingTrack.pause();
+      openingTrack.currentTime = 0;
+    }
     overlay.remove();
 
     if (audioContext) {
@@ -183,6 +188,24 @@
   const startIntro = () => {
     if (overlay.classList.contains("is-playing")) return;
     overlay.classList.add("is-playing");
+    if (openingTrack) {
+      openingTrack.volume = muted ? 0 : 0.32;
+      openingTrack.play().catch(() => {
+        // Autoplay can be blocked; the visual intro remains unaffected.
+      });
+
+      // Fade the backing track out with the ink wash during the final second.
+      const fadeStart = performance.now() + 3000;
+      const fade = () => {
+        if (finished || muted) return;
+        const elapsed = performance.now() - fadeStart;
+        if (elapsed >= 0) {
+          openingTrack.volume = Math.max(0, 0.32 * (1 - elapsed / 900));
+        }
+        if (elapsed < 900) requestAnimationFrame(fade);
+      };
+      setTimeout(() => requestAnimationFrame(fade), 3000);
+    }
     finishTimer = setTimeout(finish, 4100);
   };
 
@@ -191,6 +214,7 @@
     muteButton.setAttribute("aria-pressed", String(muted));
     muteButton.setAttribute("aria-label", muted ? "Unmute audio" : "Mute audio");
     muteButton.querySelector(".ink-intro__control-text").textContent = muted ? "Sound" : "Mute";
+    if (openingTrack) openingTrack.volume = muted ? 0 : 0.32;
     if (masterGain && audioContext) {
       masterGain.gain.cancelScheduledValues(audioContext.currentTime);
       masterGain.gain.setTargetAtTime(muted ? 0.0001 : 0.18, audioContext.currentTime, 0.025);
