@@ -50,7 +50,7 @@
     <svg class="ink-intro__wash" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
         <filter id="washBleed" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur"/>
+          <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
           <feColorMatrix in="blur" type="matrix"
             values="1 0 0 0 0
                     0 1 0 0 0
@@ -64,11 +64,38 @@
         </filter>
       </defs>
       <path class="ink-intro__mountain ink-intro__mountain--back" filter="url(#washBleed)"
-        d="M-120 760 C-20 650 50 590 150 610 C225 625 260 510 350 548 C440 586 470 390 590 454 C680 502 710 580 790 532 C890 472 940 560 1020 500 C1120 424 1200 560 1280 530 C1370 494 1440 560 1560 430 L1560 900 L-120 900 Z"/>
+        d="M510 900 L620 830 L673 800 L718 749 L755 736 L790 685 L825 666 L857 610 L890 588 L925 534 L965 509 L1001 523 L1036 477 L1070 463 L1108 409 L1136 435 L1168 460 L1204 491 L1224 540 L1260 560 L1289 604 L1330 620 L1372 652 L1440 675 L1560 680 L1560 900 Z"/>
       <path class="ink-intro__mountain ink-intro__mountain--middle" filter="url(#washBleed)"
-        d="M-120 820 C10 710 80 684 160 704 C255 728 300 625 390 650 C485 676 520 535 638 608 C745 674 790 630 872 608 C970 582 1028 650 1110 590 C1210 518 1300 630 1420 584 C1480 560 1530 600 1560 548 L1560 900 L-120 900 Z"/>
+        d="M560 900 L650 854 L702 830 L751 786 L786 779 L827 730 L865 714 L897 671 L932 654 L966 632 L1000 651 L1038 626 L1074 592 L1105 575 L1134 603 L1160 634 L1184 682 L1238 704 L1290 729 L1365 770 L1440 782 L1560 790 L1560 900 Z"/>
       <path class="ink-intro__mountain ink-intro__mountain--front" filter="url(#washBleed)"
-        d="M-120 860 C20 810 110 748 210 780 C330 818 360 696 470 734 C580 772 620 640 740 710 C850 775 930 688 1040 714 C1160 744 1210 650 1320 676 C1420 700 1480 640 1560 624 L1560 900 L-120 900 Z"/>
+        d="M-60 858 L35 824 L92 804 L134 785 L181 769 L213 758 L251 744 L282 711 L312 694 L338 709 L361 733 L402 742 L437 761 L486 769 L526 793 L593 802 L700 814 L795 849 L915 840 L1060 829 L1173 867 L1297 849 L1404 834 L1484 818 L1560 842 L1560 930 L-60 930 Z"/>
+      <g class="ink-intro__mountain-brush">
+        <path d="M884 682 C908 635 919 602 944 570 M918 707 C948 663 960 630 972 588 M1011 603 C1030 566 1052 540 1076 516 M1080 574 C1104 540 1120 514 1140 484 M1170 652 C1195 674 1211 697 1230 720"/>
+        <path d="M734 782 C765 752 788 728 810 700 M767 799 C797 776 815 751 832 728 M1264 746 C1316 765 1354 786 1390 805"/>
+      </g>
+      <g class="ink-intro__pagoda" transform="translate(220 610)">
+        <path class="ink-intro__pagoda-spire" d="M46 4 L46 28 M42 9 L46 4 L50 9 M43 15 L49 15"/>
+        <path d="M46 25 L30 34 L46 31 L62 34 Z M46 39 L23 49 L46 45 L69 49 Z M46 56 L14 68 L46 63 L78 68 Z M46 76 L7 90 L46 84 L85 90 Z M46 99 L0 115 L46 108 L92 115 Z"/>
+        <path d="M27 35 H65 V39 H27 Z M25 50 H67 V55 H25 Z M22 69 H70 V75 H22 Z M18 91 H74 V98 H18 Z M29 55 H63 V68 H29 Z M27 76 H65 V89 H27 Z M24 99 H68 V113 H24 Z"/>
+        <path d="M-3 116 L95 116 L104 125 L-12 125 Z"/>
+        <path class="ink-intro__pagoda-spire" d="M44 28 H48 V117 H44 Z"/>
+      </g>
+      <g class="ink-intro__blossoms ink-intro__blossoms--top">
+        <path class="ink-intro__blossom-branch" d="M1460 38 C1380 70 1342 105 1272 105 C1204 105 1164 144 1098 153 C1044 160 1005 190 954 222"/>
+        <path class="ink-intro__blossom-twig" d="M1370 74 C1377 47 1363 25 1345 9 M1320 85 C1303 59 1297 39 1300 17 M1244 108 C1239 76 1222 62 1203 48 M1173 131 C1184 101 1177 83 1163 68 M1102 153 C1083 129 1062 119 1041 115 M1014 183 C1002 162 986 151 968 145"/>
+        <g class="ink-intro__blossom" transform="translate(1360 75)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
+        <g class="ink-intro__blossom" transform="translate(1270 105) scale(.9)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
+        <g class="ink-intro__blossom" transform="translate(1180 132) scale(1.05)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
+        <g class="ink-intro__blossom" transform="translate(1088 154) scale(.85)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
+        <g class="ink-intro__blossom" transform="translate(1004 186) scale(.72)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
+      </g>
+      <g class="ink-intro__blossoms ink-intro__blossoms--low">
+        <path class="ink-intro__blossom-branch" d="M-34 821 C47 840 94 820 142 795 C190 771 225 775 280 741"/>
+        <path class="ink-intro__blossom-twig" d="M56 832 C61 805 51 785 35 771 M104 815 C102 786 112 767 130 752 M184 783 C176 758 184 741 198 726 M231 768 C237 745 251 732 268 724"/>
+        <g class="ink-intro__blossom" transform="translate(42 826) scale(.9)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
+        <g class="ink-intro__blossom" transform="translate(142 794) scale(1.05)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
+        <g class="ink-intro__blossom" transform="translate(236 756) scale(.8)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
+      </g>
       <g class="ink-intro__mist">
         <rect x="-180" y="610" width="520" height="42" rx="21" fill="#9a9a94" opacity=".34" filter="url(#washSoft)"/>
         <rect x="270" y="590" width="620" height="34" rx="17" fill="#b1b1aa" opacity=".28" filter="url(#washSoft)"/>

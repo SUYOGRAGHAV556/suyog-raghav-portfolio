@@ -11,6 +11,7 @@
   const openingTrack = overlay.querySelector("#opening-music");
   const openingVolume = 1;
   const previousOverflow = document.body.style.overflow;
+  let audioContext = null;
   let finished = false;
   let finishTimer = null;
 
@@ -24,6 +25,13 @@
       openingTrack.currentTime = 0;
     }
     overlay.remove();
+    if (audioContext) {
+      const contextToClose = audioContext;
+      audioContext = null;
+      contextToClose.close().catch((error) => {
+        console.error("Could not close the opening audio context.", error);
+      });
+    }
   };
 
   let seen = false;
@@ -42,6 +50,25 @@
 
     if (openingTrack) {
       openingTrack.volume = openingVolume;
+
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextConstructor) {
+        audioContext = new AudioContextConstructor();
+        const source = audioContext.createMediaElementSource(openingTrack);
+        const gain = audioContext.createGain();
+        const compressor = audioContext.createDynamicsCompressor();
+        gain.gain.value = 3.5;
+        compressor.threshold.value = -16;
+        compressor.knee.value = 10;
+        compressor.ratio.value = 8;
+        compressor.attack.value = 0.003;
+        compressor.release.value = 0.18;
+        source.connect(gain).connect(compressor).connect(audioContext.destination);
+        audioContext.resume().catch((error) => {
+          console.error("Could not resume the opening audio context.", error);
+        });
+      }
+
       openingTrack.play().catch((error) => {
         console.error("Could not play the opening music.", error);
       });
