@@ -9,53 +9,11 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const enterButton = overlay.querySelector(".ink-intro__enter-button");
   const openingTrack = overlay.querySelector("#opening-music");
-  const openingVolume = 1;
+  const openingVolume = 0.3;
   const previousOverflow = document.body.style.overflow;
   let audioContext = null;
   let finished = false;
   let finishTimer = null;
-
-  const updateMusicButton = (status) => {
-    if (!musicButton || !siteTrack) return;
-    const playing = !siteTrack.paused && !siteTrack.muted;
-    musicButton.setAttribute("aria-pressed", String(playing));
-    musicButton.setAttribute("aria-label", playing ? "Pause One Piece music" : "Play One Piece music");
-    musicButton.querySelector(".music-toggle__text").textContent =
-      status || (playing ? "Now playing" : "Play One Piece");
-  };
-
-  const handleMusicError = (error) => {
-    if (error && error.name === "NotAllowedError") {
-      updateMusicButton("Tap to play");
-      return;
-    }
-    if (error && error.name === "AbortError") {
-      updateMusicButton();
-      return;
-    }
-    console.error("One Piece music could not be played.", error);
-    updateMusicButton("Music unavailable");
-    if (musicButton) musicButton.disabled = true;
-  };
-
-  const startSiteMusic = () => {
-    if (!siteTrack) return;
-    siteTrack.volume = 0.3;
-    siteTrack.play().then(() => updateMusicButton()).catch(handleMusicError);
-  };
-
-  if (siteTrack && musicButton) {
-    siteTrack.addEventListener("play", () => updateMusicButton());
-    siteTrack.addEventListener("pause", () => updateMusicButton());
-    musicButton.addEventListener("click", () => {
-      if (siteTrack.paused) {
-        siteTrack.volume = 0.3;
-        siteTrack.play().then(() => updateMusicButton()).catch(handleMusicError);
-      } else {
-        siteTrack.pause();
-      }
-    });
-  }
 
   const finish = () => {
     if (finished) return;
@@ -95,20 +53,23 @@
 
       const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
       if (AudioContextConstructor) {
-        audioContext = new AudioContextConstructor();
-        const source = audioContext.createMediaElementSource(openingTrack);
-        const gain = audioContext.createGain();
-        const compressor = audioContext.createDynamicsCompressor();
-        gain.gain.value = 3.5;
-        compressor.threshold.value = -16;
-        compressor.knee.value = 10;
-        compressor.ratio.value = 8;
-        compressor.attack.value = 0.003;
-        compressor.release.value = 0.18;
-        source.connect(gain).connect(compressor).connect(audioContext.destination);
-        audioContext.resume().catch((error) => {
-          console.error("Could not resume the opening audio context.", error);
-        });
+        try {
+          audioContext = new AudioContextConstructor();
+          const source = audioContext.createMediaElementSource(openingTrack);
+          const gain = audioContext.createGain();
+          source.connect(gain).connect(audioContext.destination);
+          audioContext.resume().catch((error) => {
+            console.error("Could not resume the opening audio context.", error);
+          });
+        } catch (error) {
+          console.error("Could not initialize the opening audio context.", error);
+          if (audioContext) {
+            audioContext.close().catch((closeError) => {
+              console.error("Could not close the opening audio context.", closeError);
+            });
+            audioContext = null;
+          }
+        }
       }
 
       openingTrack.play().catch((error) => {

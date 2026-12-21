@@ -33,6 +33,41 @@
 
   const progress = $('#reading-progress');
   const backToTop = $('.back-to-top');
+  const musicTrack = $('#site-music');
+  const musicButton = $('#music-toggle');
+  const musicLabel = $('.music-toggle__text', musicButton);
+  const updateMusicButton = (status) => {
+    const playing = !musicTrack.paused;
+    musicButton.setAttribute('aria-pressed', String(playing));
+    musicButton.setAttribute('aria-label', playing ? 'Pause One Piece music' : 'Play One Piece music');
+    musicLabel.textContent = status || (playing ? 'Pause One Piece' : 'Play One Piece');
+  };
+  musicButton.addEventListener('click', () => {
+    if (!musicTrack.paused) {
+      musicTrack.pause();
+      return;
+    }
+    musicTrack.volume = 0.3;
+    musicTrack.play().then(() => updateMusicButton()).catch((error) => {
+      if (error.name === 'AbortError' || error.name === 'NotAllowedError') {
+        updateMusicButton('Tap to play');
+        return;
+      }
+      console.error('One Piece music could not be played.', error);
+      updateMusicButton('Music unavailable');
+    });
+  });
+  musicTrack.addEventListener('play', () => updateMusicButton());
+  musicTrack.addEventListener('pause', () => updateMusicButton());
+  musicTrack.addEventListener('error', () => {
+    if (musicTrack.error && musicTrack.error.code === 1) {
+      updateMusicButton();
+      return;
+    }
+    console.error('One Piece music failed to load.', musicTrack.error);
+    musicButton.disabled = true;
+    updateMusicButton('Music unavailable');
+  });
   let lastProgress = -1;
   const onScroll = () => {
     nav.classList.toggle('scrolled', scrollY > 10);
