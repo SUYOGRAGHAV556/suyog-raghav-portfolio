@@ -9,11 +9,52 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const enterButton = overlay.querySelector(".ink-intro__enter-button");
   const openingTrack = overlay.querySelector("#opening-music");
-  const openingVolume = 1;
   const previousOverflow = document.body.style.overflow;
   let audioContext = null;
   let finished = false;
   let finishTimer = null;
+
+  const updateMusicButton = (status) => {
+    if (!musicButton || !siteTrack) return;
+    const playing = !siteTrack.paused && !siteTrack.muted;
+    musicButton.setAttribute("aria-pressed", String(playing));
+    musicButton.setAttribute("aria-label", playing ? "Pause One Piece music" : "Play One Piece music");
+    musicButton.querySelector(".music-toggle__text").textContent =
+      status || (playing ? "Now playing" : "Play One Piece");
+  };
+
+  const handleMusicError = (error) => {
+    if (error && error.name === "NotAllowedError") {
+      updateMusicButton("Tap to play");
+      return;
+    }
+    if (error && error.name === "AbortError") {
+      updateMusicButton();
+      return;
+    }
+    console.error("One Piece music could not be played.", error);
+    updateMusicButton("Music unavailable");
+    if (musicButton) musicButton.disabled = true;
+  };
+
+  const startSiteMusic = () => {
+    if (!siteTrack) return;
+    siteTrack.volume = 0.3;
+    siteTrack.play().then(() => updateMusicButton()).catch(handleMusicError);
+  };
+
+  if (siteTrack && musicButton) {
+    siteTrack.addEventListener("play", () => updateMusicButton());
+    siteTrack.addEventListener("pause", () => updateMusicButton());
+    musicButton.addEventListener("click", () => {
+      if (siteTrack.paused) {
+        siteTrack.volume = 0.3;
+        siteTrack.play().then(() => updateMusicButton()).catch(handleMusicError);
+      } else {
+        siteTrack.pause();
+      }
+    });
+  }
 
   const finish = () => {
     if (finished) return;
@@ -25,6 +66,7 @@
       openingTrack.currentTime = 0;
     }
     overlay.remove();
+
     if (audioContext) {
       const contextToClose = audioContext;
       audioContext = null;

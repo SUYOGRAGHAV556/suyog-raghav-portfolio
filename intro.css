@@ -117,57 +117,8 @@
 }
 
 .ink-intro__mountain--front {
-  fill: var(--intro-grey-front);
+  fill: #343531;
   transform: scale(.82) translateY(80px);
-}
-
-.ink-intro__mountain-brush {
-  fill: none;
-  stroke: rgba(248,246,239,.58);
-  stroke-width: 8;
-  stroke-linecap: round;
-  stroke-dasharray: 1 4;
-  opacity: 0;
-}
-
-.ink-intro__pagoda {
-  fill: var(--intro-ink);
-  opacity: 0;
-}
-
-.ink-intro__pagoda-spire {
-  fill: none;
-  stroke: var(--intro-ink);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-
-.ink-intro__blossoms {
-  opacity: 0;
-}
-
-.ink-intro__blossom-branch,
-.ink-intro__blossom-twig {
-  fill: none;
-  stroke: var(--intro-ink);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ink-intro__blossom-branch {
-  stroke-width: 9;
-}
-
-.ink-intro__blossom-twig {
-  stroke-width: 3.5;
-}
-
-.ink-intro__blossom {
-  fill: var(--intro-red);
-}
-
-.ink-intro__blossom-center {
-  fill: #e8ad55;
 }
 
 .ink-intro__wash-bloom {
@@ -297,22 +248,6 @@
   animation: intro-mountain-front 1.6s cubic-bezier(.16,.72,.18,1) 1.65s forwards;
 }
 
-.ink-intro.is-playing .ink-intro__mountain-brush {
-  animation: intro-ink-detail 1.25s ease-out 1.9s forwards;
-}
-
-.ink-intro.is-playing .ink-intro__pagoda {
-  animation: intro-ink-detail .9s ease-out 2.05s forwards;
-}
-
-.ink-intro.is-playing .ink-intro__blossoms--top {
-  animation: intro-ink-detail 1.2s ease-out 2.15s forwards;
-}
-
-.ink-intro.is-playing .ink-intro__blossoms--low {
-  animation: intro-ink-detail 1s ease-out 2.55s forwards;
-}
-
 .ink-intro.is-playing .ink-intro__mist {
   animation: intro-mist 2.3s ease-in-out 2.1s both;
 }
@@ -379,10 +314,15 @@
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
+@keyframes intro-scenery {
+  0% { opacity: 0; filter: blur(8px); }
+  100% { opacity: .88; filter: blur(0); }
+}
+
 @keyframes intro-mist {
   0% { opacity: 0; transform: translateX(-140px); }
-  35% { opacity: .7; }
-  100% { opacity: .28; transform: translateX(180px); }
+  35% { opacity: .78; }
+  100% { opacity: .04; transform: translateX(360px); }
 }
 
 @keyframes intro-title-box {
