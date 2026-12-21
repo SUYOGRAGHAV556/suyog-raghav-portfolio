@@ -9,6 +9,7 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const enterButton = overlay.querySelector(".ink-intro__enter-button");
   const openingTrack = overlay.querySelector("#opening-music");
+  const openingVolume = 1;
   const previousOverflow = document.body.style.overflow;
   let audioContext = null;
   let finished = false;
@@ -66,7 +67,6 @@
       openingTrack.currentTime = 0;
     }
     overlay.remove();
-
     if (audioContext) {
       const contextToClose = audioContext;
       audioContext = null;
