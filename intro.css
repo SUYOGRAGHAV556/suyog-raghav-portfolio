@@ -142,8 +142,30 @@
 }
 
 .ink-intro__mountain--front {
-  fill: var(--intro-grey-front);
+  fill: #343531;
   transform: scale(.82) translateY(80px);
+}
+
+.ink-intro__sun {
+  fill: #d9979a;
+  opacity: 0;
+  transform-origin: 1050px 370px;
+}
+
+.ink-intro__temple {
+  fill: #292a27;
+  opacity: 0;
+}
+
+.ink-intro__temple-detail {
+  fill: none;
+  stroke: #e6ddd0;
+  stroke-width: 3;
+  opacity: .48;
+}
+
+.ink-intro__blossoms {
+  opacity: 0;
 }
 
 .ink-intro__wash-bloom {
@@ -273,6 +295,15 @@
   animation: intro-mountain-front 1.6s cubic-bezier(.16,.72,.18,1) 1.65s forwards;
 }
 
+.ink-intro.is-playing .ink-intro__sun {
+  animation: intro-scenery 1.8s ease-out 1.7s forwards;
+}
+
+.ink-intro.is-playing .ink-intro__temple,
+.ink-intro.is-playing .ink-intro__blossoms {
+  animation: intro-scenery 1.8s ease-out 1.95s forwards;
+}
+
 .ink-intro.is-playing .ink-intro__mist {
   animation: intro-mist 2.3s ease-in-out 2.1s both;
 }
@@ -334,10 +365,15 @@
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
+@keyframes intro-scenery {
+  0% { opacity: 0; filter: blur(8px); }
+  100% { opacity: .88; filter: blur(0); }
+}
+
 @keyframes intro-mist {
   0% { opacity: 0; transform: translateX(-140px); }
-  35% { opacity: .7; }
-  100% { opacity: .28; transform: translateX(180px); }
+  35% { opacity: .78; }
+  100% { opacity: .04; transform: translateX(360px); }
 }
 
 @keyframes intro-title-box {
