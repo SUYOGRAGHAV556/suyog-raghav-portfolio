@@ -381,8 +381,8 @@
 
 @keyframes intro-mist {
   0% { opacity: 0; transform: translateX(-140px); }
-  35% { opacity: .7; }
-  100% { opacity: .28; transform: translateX(180px); }
+  35% { opacity: .78; }
+  100% { opacity: .04; transform: translateX(360px); }
 }
 
 @keyframes intro-title-box {

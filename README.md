@@ -17,4 +17,5 @@ Then visit `http://localhost:8080`.
 - A fixed Midnight Black and Electric Cobalt color palette.
 - Responsive navigation, section tracking, scroll progress, and a back-to-top link.
 - Reduced-motion support and keyboard-accessible controls.
+- A mist-clearing ink-wash intro, profile artwork, and looping One Piece music after the intro.
 - Project, skills, learning, and contact sections.
