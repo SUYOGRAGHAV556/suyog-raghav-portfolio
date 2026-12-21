@@ -12,19 +12,25 @@
   const openingVolume = 0.3;
   const previousOverflow = document.body.style.overflow;
   let audioContext = null;
+  let openingGain = null;
   let finished = false;
   let finishTimer = null;
+  let dissolveTimer = null;
+  let fadeTimer = null;
 
   const finish = () => {
     if (finished) return;
     finished = true;
     if (finishTimer) clearTimeout(finishTimer);
+    if (dissolveTimer) clearTimeout(dissolveTimer);
+    if (fadeTimer) clearTimeout(fadeTimer);
     document.body.style.overflow = previousOverflow;
     if (openingTrack) {
       openingTrack.pause();
       openingTrack.currentTime = 0;
     }
     overlay.remove();
+    openingGain = null;
     if (audioContext) {
       const contextToClose = audioContext;
       audioContext = null;
@@ -41,11 +47,11 @@
     return;
   }
 
-  try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch (_) {}
   document.body.style.overflow = "hidden";
 
   const startIntro = () => {
     if (finished || overlay.classList.contains("is-playing")) return;
+    try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch (_) {}
     overlay.classList.add("is-playing");
 
     if (openingTrack) {
@@ -56,13 +62,15 @@
         try {
           audioContext = new AudioContextConstructor();
           const source = audioContext.createMediaElementSource(openingTrack);
-          const gain = audioContext.createGain();
-          source.connect(gain).connect(audioContext.destination);
+          openingGain = audioContext.createGain();
+          openingGain.gain.value = 1;
+          source.connect(openingGain).connect(audioContext.destination);
           audioContext.resume().catch((error) => {
             console.error("Could not resume the opening audio context.", error);
           });
         } catch (error) {
           console.error("Could not initialize the opening audio context.", error);
+          openingGain = null;
           if (audioContext) {
             audioContext.close().catch((closeError) => {
               console.error("Could not close the opening audio context.", closeError);
@@ -76,20 +84,31 @@
         console.error("Could not play the opening music.", error);
       });
 
-      const fadeStart = performance.now() + 4800;
-      const fade = () => {
+      fadeTimer = setTimeout(() => {
         if (finished) return;
-        const elapsed = performance.now() - fadeStart;
-        if (elapsed >= 0) {
-          openingTrack.volume = Math.max(0, openingVolume * (1 - elapsed / 1000));
+        if (audioContext && openingGain) {
+          const now = audioContext.currentTime;
+          openingGain.gain.cancelScheduledValues(now);
+          openingGain.gain.setValueAtTime(openingGain.gain.value, now);
+          openingGain.gain.linearRampToValueAtTime(0, now + 1);
+          return;
         }
-        if (elapsed < 1000) requestAnimationFrame(fade);
-      };
-      setTimeout(() => requestAnimationFrame(fade), 4800);
+        const fadeStart = performance.now();
+        const fade = () => {
+          if (finished) return;
+          const elapsed = performance.now() - fadeStart;
+          openingTrack.volume = Math.max(0, openingVolume * (1 - elapsed / 1000));
+          if (elapsed < 1000) requestAnimationFrame(fade);
+        };
+        requestAnimationFrame(fade);
+      }, 4800);
     }
 
+    dissolveTimer = setTimeout(() => {
+      if (!finished) overlay.classList.add("is-dissolving");
+    }, 5050);
     finishTimer = setTimeout(finish, 6200);
   };
 
-  enterButton.addEventListener("click", startIntro);
+  if (enterButton) enterButton.addEventListener("click", startIntro);
 })();

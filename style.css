@@ -175,7 +175,7 @@ h3{font-size:1.25rem}
 
 .sec-head{margin-bottom:3.2rem}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,7vw,6.5rem);align-items:start}
-.about-grid>div,.focus,.skills,.projects,.learn,.cta{backdrop-filter:blur(10px)}
+.about-grid>div,.focus li,.skill-card,.card,.learn li,.cta{backdrop-filter:blur(10px)}
 .about-grid p{max-width:56ch;margin-bottom:1.1rem;color:#c1c5bd}
 .focus{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .focus li{
@@ -200,6 +200,11 @@ h3{font-size:1.25rem}
   border:1px solid var(--line);background:rgba(5,7,9,.76);
   overflow:hidden;transition:.35s;
 }
+.card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(201,167,106,.1),transparent 65%);
+}
+.card:hover::before{opacity:1}
 .card::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,var(--blood),transparent);transform:scaleX(.25);transform-origin:left;transition:.35s}
 .card:hover{transform:translateY(-7px);border-color:var(--line-hot);background:rgba(8,11,12,.88)}
 .card:hover::after{transform:scaleX(1)}
@@ -271,7 +276,7 @@ html.js .hero-text>*,html.js .profile-card{opacity:0;animation:rise .9s ease for
   .menu.open{opacity:1;visibility:visible;transform:none}
   .menu ul{width:100%;flex-direction:column}
   .menu li a{padding:.65rem 0}.hero-grid{grid-template-columns:1fr}.profile-card{position:relative;right:auto;top:auto;width:min(100%,300px);opacity:1!important;z-index:auto;justify-self:center;margin-top:1.75rem}
-  .hero-text{max-width:680px}.hero{overflow:hidden}
+  .hero-text{max-width:680px}.hero{overflow-x:clip}
 }
 @media(max-width:640px){
   .wrap{width:calc(100% - 2rem)}.projects,.skills,.focus,.learn{grid-template-columns:1fr}

@@ -76,9 +76,8 @@ if (host && canvas) {
     });
     intersectionObserver.observe(host);
 
-    canvas.addEventListener("pointermove", setPointer, { passive: true });
-    canvas.addEventListener("pointerenter", setPointer, { passive: true });
-    canvas.addEventListener("pointerleave", clearPointer, { passive: true });
+    window.addEventListener("pointermove", setPointer, { passive: true });
+    document.documentElement.addEventListener("pointerleave", clearPointer, { passive: true });
     window.addEventListener("blur", clearPointer);
     document.addEventListener("visibilitychange", onVisibility);
     resize();
@@ -88,9 +87,8 @@ if (host && canvas) {
       if (frame) cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      canvas.removeEventListener("pointermove", setPointer);
-      canvas.removeEventListener("pointerenter", setPointer);
-      canvas.removeEventListener("pointerleave", clearPointer);
+      window.removeEventListener("pointermove", setPointer);
+      document.documentElement.removeEventListener("pointerleave", clearPointer);
       window.removeEventListener("blur", clearPointer);
       document.removeEventListener("visibilitychange", onVisibility);
       renderer.dispose();

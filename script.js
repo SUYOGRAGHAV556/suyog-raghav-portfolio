@@ -35,39 +35,42 @@
   const backToTop = $('.back-to-top');
   const musicTrack = $('#site-music');
   const musicButton = $('#music-toggle');
-  const musicLabel = $('.music-toggle__text', musicButton);
+  const musicLabel = musicButton ? $('.music-toggle__text', musicButton) : null;
   const updateMusicButton = (status) => {
+    if (!musicTrack || !musicButton || !musicLabel) return;
     const playing = !musicTrack.paused;
     musicButton.setAttribute('aria-pressed', String(playing));
     musicButton.setAttribute('aria-label', playing ? 'Pause One Piece music' : 'Play One Piece music');
     musicLabel.textContent = status || (playing ? 'Pause One Piece' : 'Play One Piece');
   };
-  musicButton.addEventListener('click', () => {
-    if (!musicTrack.paused) {
-      musicTrack.pause();
-      return;
-    }
-    musicTrack.volume = 0.3;
-    musicTrack.play().then(() => updateMusicButton()).catch((error) => {
-      if (error.name === 'AbortError' || error.name === 'NotAllowedError') {
-        updateMusicButton('Tap to play');
+  if (musicTrack && musicButton) {
+    musicButton.addEventListener('click', () => {
+      if (!musicTrack.paused) {
+        musicTrack.pause();
         return;
       }
-      console.error('One Piece music could not be played.', error);
+      musicTrack.volume = 0.3;
+      musicTrack.play().then(() => updateMusicButton()).catch((error) => {
+        if (error.name === 'AbortError' || error.name === 'NotAllowedError') {
+          updateMusicButton('Tap to play');
+          return;
+        }
+        console.error('One Piece music could not be played.', error);
+        updateMusicButton('Music unavailable');
+      });
+    });
+    musicTrack.addEventListener('play', () => updateMusicButton());
+    musicTrack.addEventListener('pause', () => updateMusicButton());
+    musicTrack.addEventListener('error', () => {
+      if (musicTrack.error && musicTrack.error.code === 1) {
+        updateMusicButton();
+        return;
+      }
+      console.error('One Piece music failed to load.', musicTrack.error);
+      musicButton.disabled = true;
       updateMusicButton('Music unavailable');
     });
-  });
-  musicTrack.addEventListener('play', () => updateMusicButton());
-  musicTrack.addEventListener('pause', () => updateMusicButton());
-  musicTrack.addEventListener('error', () => {
-    if (musicTrack.error && musicTrack.error.code === 1) {
-      updateMusicButton();
-      return;
-    }
-    console.error('One Piece music failed to load.', musicTrack.error);
-    musicButton.disabled = true;
-    updateMusicButton('Music unavailable');
-  });
+  }
   let lastProgress = -1;
   const onScroll = () => {
     nav.classList.toggle('scrolled', scrollY > 10);
@@ -102,7 +105,7 @@
   /* Scroll reveal */
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: .12 });
+  }, { threshold: .08 });
   $$('.reveal').forEach(el => io.observe(el));
 
   /* Card spotlight follows the cursor */
@@ -116,7 +119,8 @@
   const roleEl = $('#role');
   const roles = ['Software Developer', 'Backend Developer', 'AI Enthusiast', 'Computer Engineering Student'];
   if (reduced) { roleEl.textContent = roles[0]; return; }
-  let r = 0, i = 0, deleting = false;
+  roleEl.textContent = roles[0];
+  let r = 0, i = roles[0].length, deleting = true;
   const tick = () => {
     const word = roles[r];
     i += deleting ? -1 : 1;
@@ -126,5 +130,5 @@
     else if (deleting && i === 0) { deleting = false; r = (r + 1) % roles.length; delay = 350; }
     setTimeout(tick, delay);
   };
-  tick();
+  setTimeout(tick, 1600);
 })();
