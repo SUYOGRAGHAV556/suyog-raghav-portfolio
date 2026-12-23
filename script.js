@@ -36,19 +36,64 @@
   const musicTrack = $('#site-music');
   const musicButton = $('#music-toggle');
   const musicLabel = musicButton ? $('.music-toggle__text', musicButton) : null;
+  let userPausedMusic = false;
+  let pendingAutoPlay = false;
+
   const updateMusicButton = (status) => {
     if (!musicTrack || !musicButton || !musicLabel) return;
-    const playing = !musicTrack.paused;
+    const playing = !musicTrack.paused && !musicTrack.muted;
     musicButton.setAttribute('aria-pressed', String(playing));
     musicButton.setAttribute('aria-label', playing ? 'Pause One Piece music' : 'Play One Piece music');
     musicLabel.textContent = status || (playing ? 'Pause One Piece' : 'Play One Piece');
   };
+
+  const detachAutoPlayListeners = () => {
+    if (!pendingAutoPlay) return;
+    pendingAutoPlay = false;
+    document.removeEventListener('pointerdown', onFirstInteraction, true);
+    document.removeEventListener('keydown', onFirstInteraction, true);
+  };
+
+  const onFirstInteraction = (e) => {
+    if (musicButton && (e.target === musicButton || musicButton.contains(e.target))) {
+      detachAutoPlayListeners();
+      return;
+    }
+    detachAutoPlayListeners();
+    tryAutoPlayMusic();
+  };
+
+  const tryAutoPlayMusic = () => {
+    if (!musicTrack || !musicButton || userPausedMusic || !musicTrack.paused) return;
+    musicTrack.muted = false;
+    musicTrack.volume = 0.3;
+    musicTrack.play().then(() => {
+      detachAutoPlayListeners();
+      updateMusicButton();
+    }).catch((error) => {
+      if (error.name === 'AbortError' || error.name === 'NotAllowedError') {
+        if (!pendingAutoPlay) {
+          pendingAutoPlay = true;
+          document.addEventListener('pointerdown', onFirstInteraction, true);
+          document.addEventListener('keydown', onFirstInteraction, true);
+        }
+        return;
+      }
+      console.error('One Piece music could not be played.', error);
+      updateMusicButton('Music unavailable');
+    });
+  };
+
   if (musicTrack && musicButton) {
     musicButton.addEventListener('click', () => {
+      detachAutoPlayListeners();
       if (!musicTrack.paused) {
+        userPausedMusic = true;
         musicTrack.pause();
         return;
       }
+      userPausedMusic = false;
+      musicTrack.muted = false;
       musicTrack.volume = 0.3;
       musicTrack.play().then(() => updateMusicButton()).catch((error) => {
         if (error.name === 'AbortError' || error.name === 'NotAllowedError') {
@@ -70,6 +115,12 @@
       musicButton.disabled = true;
       updateMusicButton('Music unavailable');
     });
+
+    if (!$('#ink-intro')) {
+      tryAutoPlayMusic();
+    } else {
+      window.addEventListener('ink-intro:finished', tryAutoPlayMusic, { once: true });
+    }
   }
   let lastProgress = -1;
   const onScroll = () => {

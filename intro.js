@@ -9,7 +9,8 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const enterButton = overlay.querySelector(".ink-intro__enter-button");
   const openingTrack = overlay.querySelector("#opening-music");
-  const openingVolume = 0.3;
+  const siteMusic = document.getElementById("site-music");
+  const openingVolume = 1;
   const previousOverflow = document.body.style.overflow;
   let audioContext = null;
   let openingGain = null;
@@ -25,11 +26,28 @@
     if (dissolveTimer) clearTimeout(dissolveTimer);
     if (fadeTimer) clearTimeout(fadeTimer);
     document.body.style.overflow = previousOverflow;
+    if (siteMusic && siteMusic.paused) {
+      siteMusic.muted = true;
+      const unlock = siteMusic.play();
+      if (unlock && typeof unlock.then === "function") {
+        unlock.then(() => {
+          siteMusic.pause();
+          siteMusic.currentTime = 0;
+          siteMusic.muted = false;
+        }).catch(() => {
+          siteMusic.muted = false;
+        });
+      } else {
+        siteMusic.muted = false;
+      }
+    }
+
     if (openingTrack) {
       openingTrack.pause();
       openingTrack.currentTime = 0;
     }
     overlay.remove();
+    window.dispatchEvent(new CustomEvent("ink-intro:finished"));
     openingGain = null;
     if (audioContext) {
       const contextToClose = audioContext;
@@ -53,6 +71,22 @@
     if (finished || overlay.classList.contains("is-playing")) return;
     try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch (_) {}
     overlay.classList.add("is-playing");
+
+    if (siteMusic && siteMusic.paused) {
+      siteMusic.muted = true;
+      const unlock = siteMusic.play();
+      if (unlock && typeof unlock.then === "function") {
+        unlock.then(() => {
+          siteMusic.pause();
+          siteMusic.currentTime = 0;
+          siteMusic.muted = false;
+        }).catch(() => {
+          siteMusic.muted = false;
+        });
+      } else {
+        siteMusic.muted = false;
+      }
+    }
 
     if (openingTrack) {
       openingTrack.volume = openingVolume;
