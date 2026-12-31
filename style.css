@@ -56,7 +56,7 @@ h3{font-size:1.25rem;font-weight:600}
   font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;
   letter-spacing:.16em;color:var(--muted);
 }
-.label::before,.hello::before{content:"";width:28px;height:1px;background:var(--fg)}
+.label::before{content:"";width:28px;height:1px;background:var(--fg)}
 .sub{color:var(--muted);max-width:46ch;font-size:1.02rem;line-height:1.6}
 .mono-tag,.mono-index{
   font-family:var(--font-mono);font-size:.7rem;letter-spacing:.14em;
