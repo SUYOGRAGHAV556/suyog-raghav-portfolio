@@ -8,172 +8,85 @@
 <meta property="og:title" content="Suyog Raghav | Software Developer Portfolio">
 <meta property="og:description" content="Aspiring Software Developer, Computer Engineering student, AI &amp; backend enthusiast.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#05070D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070D'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%232563EB' font-family='sans-serif' font-weight='700'%3ESR%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='16' y='21' font-size='14' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='700'%3ESR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="intro.css">
-<link rel="stylesheet" href="assets/temple-night/threeui.css">
-<script type="importmap">
-  {
-    "imports": {
-      "three": "./assets/temple-night/three.module.js"
-    }
-  }
-</script>
 </head>
 <body>
-<div class="ink-intro" id="ink-intro" role="dialog" aria-modal="true" aria-label="Intro animation">
-  <audio id="opening-music" preload="auto" src="music/opening-music.mp3"></audio>
-  <svg class="ink-intro__grain" aria-hidden="true">
-    <filter id="introPaperNoise">
-      <feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" seed="8"/>
-      <feColorMatrix type="saturate" values="0"/>
-      <feComponentTransfer><feFuncA type="table" tableValues="0 .09"/></feComponentTransfer>
-    </filter>
-    <rect width="100%" height="100%" filter="url(#introPaperNoise)"/>
-  </svg>
-
-  <div class="ink-intro__enter">
-    <button class="ink-intro__enter-button" type="button">Click to enter<i aria-hidden="true"></i></button>
-    <div class="ink-intro__seal" aria-hidden="true">S</div>
-  </div>
-
-  <div class="ink-intro__art" aria-hidden="true">
-    <div class="ink-intro__drop"></div>
-    <div class="ink-intro__ripple ink-intro__ripple--one"></div>
-    <div class="ink-intro__ripple ink-intro__ripple--two"></div>
-
-    <svg class="ink-intro__wash" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <filter id="washBleed" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
-          <feColorMatrix in="blur" type="matrix"
-            values="1 0 0 0 0
-                    0 1 0 0 0
-                    0 0 1 0 0
-                    0 0 0 24 -11" result="goo"/>
-          <feTurbulence type="fractalNoise" baseFrequency=".008 .018" numOctaves="3" seed="27" result="noise"/>
-          <feDisplacementMap in="goo" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="B"/>
-        </filter>
-        <filter id="washSoft" x="-15%" y="-15%" width="130%" height="130%">
-          <feGaussianBlur stdDeviation="4"/>
-        </filter>
-      </defs>
-      <path class="ink-intro__mountain ink-intro__mountain--back" filter="url(#washBleed)"
-        d="M510 900 L620 830 L673 800 L718 749 L755 736 L790 685 L825 666 L857 610 L890 588 L925 534 L965 509 L1001 523 L1036 477 L1070 463 L1108 409 L1136 435 L1168 460 L1204 491 L1224 540 L1260 560 L1289 604 L1330 620 L1372 652 L1440 675 L1560 680 L1560 900 Z"/>
-      <path class="ink-intro__mountain ink-intro__mountain--middle" filter="url(#washBleed)"
-        d="M560 900 L650 854 L702 830 L751 786 L786 779 L827 730 L865 714 L897 671 L932 654 L966 632 L1000 651 L1038 626 L1074 592 L1105 575 L1134 603 L1160 634 L1184 682 L1238 704 L1290 729 L1365 770 L1440 782 L1560 790 L1560 900 Z"/>
-      <path class="ink-intro__mountain ink-intro__mountain--front" filter="url(#washBleed)"
-        d="M-60 858 L35 824 L92 804 L134 785 L181 769 L213 758 L251 744 L282 711 L312 694 L338 709 L361 733 L402 742 L437 761 L486 769 L526 793 L593 802 L700 814 L795 849 L915 840 L1060 829 L1173 867 L1297 849 L1404 834 L1484 818 L1560 842 L1560 930 L-60 930 Z"/>
-      <g class="ink-intro__mountain-brush">
-        <path d="M884 682 C908 635 919 602 944 570 M918 707 C948 663 960 630 972 588 M1011 603 C1030 566 1052 540 1076 516 M1080 574 C1104 540 1120 514 1140 484 M1170 652 C1195 674 1211 697 1230 720"/>
-        <path d="M734 782 C765 752 788 728 810 700 M767 799 C797 776 815 751 832 728 M1264 746 C1316 765 1354 786 1390 805"/>
-      </g>
-      <g class="ink-intro__pagoda" transform="translate(220 610)">
-        <path class="ink-intro__pagoda-spire" d="M46 4 L46 28 M42 9 L46 4 L50 9 M43 15 L49 15"/>
-        <path d="M46 25 L30 34 L46 31 L62 34 Z M46 39 L23 49 L46 45 L69 49 Z M46 56 L14 68 L46 63 L78 68 Z M46 76 L7 90 L46 84 L85 90 Z M46 99 L0 115 L46 108 L92 115 Z"/>
-        <path d="M27 35 H65 V39 H27 Z M25 50 H67 V55 H25 Z M22 69 H70 V75 H22 Z M18 91 H74 V98 H18 Z M29 55 H63 V68 H29 Z M27 76 H65 V89 H27 Z M24 99 H68 V113 H24 Z"/>
-        <path d="M-3 116 L95 116 L104 125 L-12 125 Z"/>
-        <path class="ink-intro__pagoda-spire" d="M44 28 H48 V117 H44 Z"/>
-      </g>
-      <g class="ink-intro__blossoms ink-intro__blossoms--top">
-        <path class="ink-intro__blossom-branch" d="M1460 38 C1380 70 1342 105 1272 105 C1204 105 1164 144 1098 153 C1044 160 1005 190 954 222"/>
-        <path class="ink-intro__blossom-twig" d="M1370 74 C1377 47 1363 25 1345 9 M1320 85 C1303 59 1297 39 1300 17 M1244 108 C1239 76 1222 62 1203 48 M1173 131 C1184 101 1177 83 1163 68 M1102 153 C1083 129 1062 119 1041 115 M1014 183 C1002 162 986 151 968 145"/>
-        <g class="ink-intro__blossom" transform="translate(1360 75)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
-        <g class="ink-intro__blossom" transform="translate(1270 105) scale(.9)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
-        <g class="ink-intro__blossom" transform="translate(1180 132) scale(1.05)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
-        <g class="ink-intro__blossom" transform="translate(1088 154) scale(.85)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
-        <g class="ink-intro__blossom" transform="translate(1004 186) scale(.72)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
-      </g>
-      <g class="ink-intro__blossoms ink-intro__blossoms--low">
-        <path class="ink-intro__blossom-branch" d="M-34 821 C47 840 94 820 142 795 C190 771 225 775 280 741"/>
-        <path class="ink-intro__blossom-twig" d="M56 832 C61 805 51 785 35 771 M104 815 C102 786 112 767 130 752 M184 783 C176 758 184 741 198 726 M231 768 C237 745 251 732 268 724"/>
-        <g class="ink-intro__blossom" transform="translate(42 826) scale(.9)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
-        <g class="ink-intro__blossom" transform="translate(142 794) scale(1.05)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
-        <g class="ink-intro__blossom" transform="translate(236 756) scale(.8)"><ellipse cy="-9" rx="5" ry="9"/><ellipse cx="9" cy="-2" rx="5" ry="9" transform="rotate(58 9 -2)"/><ellipse cx="6" cy="8" rx="5" ry="9" transform="rotate(125 6 8)"/><ellipse cx="-6" cy="8" rx="5" ry="9" transform="rotate(235 -6 8)"/><ellipse cx="-9" cy="-2" rx="5" ry="9" transform="rotate(302 -9 -2)"/><circle r="3" class="ink-intro__blossom-center"/></g>
-      </g>
-      <g class="ink-intro__mist">
-        <rect x="-180" y="610" width="520" height="42" rx="21" fill="#9a9a94" opacity=".34" filter="url(#washSoft)"/>
-        <rect x="270" y="590" width="620" height="34" rx="17" fill="#b1b1aa" opacity=".28" filter="url(#washSoft)"/>
-        <rect x="840" y="640" width="560" height="46" rx="23" fill="#a2a39d" opacity=".25" filter="url(#washSoft)"/>
-      </g>
-    </svg>
-
-    <div class="ink-intro__wash-bloom"></div>
-  </div>
-
-  <div class="ink-intro__title" aria-label="Welcome">
-    <span lang="ja">ようこそ</span>
-  </div>
-  <div class="ink-intro__hanko" aria-hidden="true">S</div>
-</div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-<div class="world-backdrop" aria-hidden="true">
-  <div class="temple-night-scene" data-state="loading">
-    <canvas class="temple-night-canvas" aria-label="Interactive Kage mountain temple world after dark"></canvas>
-  </div>
-</div>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#home" aria-label="Suyog Raghav, home"><span class="sr-mark" aria-hidden="true">SR</span></a>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
-  <nav id="menu" class="menu" aria-label="Main">
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#learning">Learning</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a class="btn btn-sm" href="mailto:suyograghav328@gmail.com">Let's connect</a>
-  </nav>
+  <div class="nav-inner">
+    <a class="logo" href="#home" aria-label="Suyog Raghav, home"><span class="sr-mark" aria-hidden="true">SR</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <nav id="menu" class="menu" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#learning">Learning</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-sm" href="mailto:suyograghav328@gmail.com">Let's connect</a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
 
-<!-- HERO -->
+<!-- FULL-BLEED LOW-KEY HERO -->
 <section class="hero" id="home">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="hello">Hello, I'm</p>
-      <h1>Suyog <span class="grad">Raghav</span><span class="dot">.</span></h1>
-      <p class="role"><span id="role">Software Developer</span><span class="caret" aria-hidden="true"></span></p>
-      <p class="tagline">Building ideas into practical digital solutions.</p>
-      <p class="lead">I'm passionate about developing meaningful applications, exploring intelligent technologies, and transforming ideas into functional software experiences.</p>
-      <div class="actions">
-        <a class="btn" href="#projects">Explore My Projects</a>
-        <a class="btn btn-ghost" href="#contact">Let's Connect</a>
+  <div class="hero-lighting" aria-hidden="true">
+    <div class="hero-keylight"></div>
+    <div class="hero-rimlight"></div>
+    <div class="hero-gridlines"></div>
+  </div>
+
+  <div class="hero-shell">
+    <div class="hero-top-meta">
+      <span class="mono-tag">COMPUTER ENGINEERING · SOFTWARE DEVELOPMENT</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="hello">Hello, I'm</p>
+        <h1>Suyog<br>Raghav<span class="dot">.</span></h1>
+        <p class="role"><span id="role">Software Developer</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="tagline">Building ideas into practical digital solutions.</p>
+        <p class="lead">I'm passionate about developing meaningful applications, exploring intelligent technologies, and transforming ideas into functional software experiences.</p>
+        <div class="actions">
+          <a class="btn" href="#projects">Explore My Projects</a>
+          <a class="btn btn-ghost" href="#contact">Let's Connect</a>
+        </div>
       </div>
+    </div>
+
+    <div class="hero-bottom-bar">
       <ul class="social" aria-label="Social links">
-        <li><a href="https://github.com/SUYOGRAGHAV556" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/raghavsuyog/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="mailto:suyograghav328@gmail.com">Email</a></li>
+        <li><a href="https://github.com/SUYOGRAGHAV556" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/raghavsuyog/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+        <li><a href="mailto:suyograghav328@gmail.com">Email ↗</a></li>
       </ul>
       <ul class="stats" aria-label="At a glance">
-        <li><b>3</b><span>Live projects</span></li>
-        <li><b>4</b><span>Languages</span></li>
-        <li><b>5</b><span>Focus areas</span></li>
+        <li><b>03</b><span>Live projects</span></li>
+        <li><b>04</b><span>Languages</span></li>
+        <li><b>05</b><span>Focus areas</span></li>
       </ul>
     </div>
-    <figure class="profile-card" aria-label="Luffy from One Piece">
-      <img class="profile-photo" src="assets/luffy.jpeg" alt="Luffy from One Piece" width="340" height="491">
-      <figcaption class="profile-caption">Monkey .D.  Raghav</figcaption>
-    </figure>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section class="section" id="about">
   <div class="wrap about-grid reveal">
-    <div>
-      <p class="label">A little about me</p>
-      <h2>Driven by curiosity. <span class="grad">Powered by code.</span></h2>
+    <div class="about-copy">
+      <p class="label">01 / A little about me</p>
+      <h2>Driven by curiosity. Powered by code.</h2>
       <p>I'm a 20-year-old aspiring Software Developer and Computer Engineering student with a strong interest in building practical, scalable, and technology-driven solutions. I have knowledge of Java, Python, JavaScript, C, full-stack development, databases, APIs, and modern development tools.</p>
       <p>I enjoy turning ideas into functional applications, exploring AI-driven technologies, solving problems, and continuously expanding my technical skills.</p>
       <p>Currently exploring software engineering, backend development, AI integration, and cybersecurity while working towards becoming a well-rounded software engineer.</p>
@@ -190,58 +103,124 @@
 <!-- SKILLS -->
 <section class="section" id="skills">
   <div class="wrap reveal">
-    <div class="sec-head">
-      <p class="label">Toolkit</p>
-      <h2>Technologies I work with.</h2>
+    <div class="sec-head swiss-head">
+      <div>
+        <p class="label">02 / Toolkit</p>
+        <h2>Technologies I work with.</h2>
+      </div>
       <p class="sub">A growing toolkit for building across the stack.</p>
     </div>
     <div class="skills">
-      <div class="skill-card"><h3>Languages</h3><ul><li><img src="https://cdn.simpleicons.org/python/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Python</li><li><img src="https://cdn.simpleicons.org/openjdk/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Java</li><li><img src="https://cdn.simpleicons.org/cplusplus/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">C++</li><li><img src="https://cdn.simpleicons.org/javascript/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">JavaScript</li></ul></div>
-      <div class="skill-card"><h3>Backend</h3><ul><li><img src="https://cdn.simpleicons.org/nodedotjs/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Node.js</li><li><img src="https://cdn.simpleicons.org/express/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Express.js</li><li><img src="https://cdn.simpleicons.org/fastapi/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">FastAPI</li><li><i class="ic"></i>REST APIs</li></ul></div>
-      <div class="skill-card"><h3>Database</h3><ul><li><img src="https://cdn.simpleicons.org/mysql/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">MySQL</li><li><img src="https://cdn.simpleicons.org/mongodb/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">MongoDB</li><li><img src="https://cdn.simpleicons.org/postgresql/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">PostgreSQL</li></ul></div>
-      <div class="skill-card"><h3>Frontend</h3><ul><li><img src="https://cdn.simpleicons.org/html5/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">HTML5</li><li><img src="https://cdn.simpleicons.org/css3/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">CSS3</li><li><img src="https://cdn.simpleicons.org/react/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">React.js</li><li><img src="https://cdn.simpleicons.org/tailwindcss/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Tailwind CSS</li><li><img src="https://cdn.simpleicons.org/vite/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Vite</li></ul></div>
-      <div class="skill-card"><h3>AI &amp; LLM</h3><ul><li><img src="https://cdn.simpleicons.org/ollama/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Ollama</li><li><i class="ic"></i>Local LLM Deployment</li><li><i class="ic"></i>LLM Integration</li></ul></div>
-      <div class="skill-card"><h3>Tools</h3><ul><li><img src="https://cdn.simpleicons.org/git/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Git</li><li><img src="https://cdn.simpleicons.org/github/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">GitHub</li><li><img src="https://cdn.simpleicons.org/visualstudiocode/C9CCE0" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">VS Code</li></ul></div>
-      <div class="skill-card"><h3>Learning next</h3><ul><li><i class="ic"></i>Cybersecurity</li><li><i class="ic"></i>System Design</li><li><i class="ic"></i>Multi-agent AI</li></ul></div>
+      <div class="skill-card"><h3>Languages</h3><ul><li><img src="https://cdn.simpleicons.org/python/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Python</li><li><img src="https://cdn.simpleicons.org/openjdk/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Java</li><li><img src="https://cdn.simpleicons.org/cplusplus/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">C++</li><li><img src="https://cdn.simpleicons.org/javascript/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">JavaScript</li></ul></div>
+      <div class="skill-card"><h3>Backend</h3><ul><li><img src="https://cdn.simpleicons.org/nodedotjs/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Node.js</li><li><img src="https://cdn.simpleicons.org/express/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Express.js</li><li><img src="https://cdn.simpleicons.org/fastapi/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">FastAPI</li><li><i class="ic"></i>REST APIs</li></ul></div>
+      <div class="skill-card"><h3>Database</h3><ul><li><img src="https://cdn.simpleicons.org/mysql/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">MySQL</li><li><img src="https://cdn.simpleicons.org/mongodb/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">MongoDB</li><li><img src="https://cdn.simpleicons.org/postgresql/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">PostgreSQL</li></ul></div>
+      <div class="skill-card"><h3>Frontend</h3><ul><li><img src="https://cdn.simpleicons.org/html5/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">HTML5</li><li><img src="https://cdn.simpleicons.org/css3/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">CSS3</li><li><img src="https://cdn.simpleicons.org/react/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">React.js</li><li><img src="https://cdn.simpleicons.org/tailwindcss/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Tailwind CSS</li><li><img src="https://cdn.simpleicons.org/vite/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Vite</li></ul></div>
+      <div class="skill-card"><h3>AI &amp; LLM</h3><ul><li><img src="https://cdn.simpleicons.org/ollama/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Ollama</li><li><i class="ic"></i>Local LLM Deployment</li><li><i class="ic"></i>LLM Integration</li></ul></div>
+      <div class="skill-card"><h3>Tools</h3><ul><li><img src="https://cdn.simpleicons.org/git/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">Git</li><li><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">GitHub</li><li><img src="https://cdn.simpleicons.org/visualstudiocode/FFFFFF" alt="" width="18" height="18" loading="lazy" onerror="this.outerHTML='<i class=&quot;ic&quot;></i>'">VS Code</li></ul></div>
+      <div class="skill-card skill-card--wide"><h3>Learning next</h3><ul><li><i class="ic"></i>Cybersecurity</li><li><i class="ic"></i>System Design</li><li><i class="ic"></i>Multi-agent AI</li></ul></div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section class="section" id="projects">
+<!-- PROJECTS — BIG INTERACTIVE SCROLL SHOWCASE -->
+<section class="section projects-section" id="projects">
   <div class="wrap">
-    <div class="reveal sec-head">
-      <p class="label">Selected projects</p>
-      <h2>Ideas turned into <span class="grad">real-world applications.</span></h2>
+    <div class="reveal sec-head swiss-head">
+      <div>
+        <p class="label">03 / Selected projects</p>
+        <h2>Ideas turned into real-world applications.</h2>
+      </div>
+      <p class="sub">Scroll through each project showcase below.</p>
     </div>
-    <div class="projects">
-      <article class="card reveal">
-        <span class="num">01</span>
-        <h3>SchemeSathi</h3>
-        <p class="cat">Citizen-Centric Government Schemes Discovery Platform</p>
-        <p>SchemeSathi is a citizen-centric government schemes discovery platform designed to help people easily find and access government welfare schemes they are eligible for.</p><p>It simplifies scheme discovery through personalized questionnaires, automated eligibility checking, and AI-powered information retrieval.</p><p>The platform provides verified government sources, required document details, and application guidance, making government benefits more accessible and transparent to citizens.</p>
-        <ul class="tags"><li>React.js</li><li>Node.js</li><li>Express.js</li><li>Supabase</li><li>PostgreSQL</li><li>SerpAPI</li><li>You.com</li><li>Nexconn</li><li>Eligibility matching</li></ul>
-        <a class="link" href="https://schemesathi1.netlify.app/" target="_blank" rel="noopener noreferrer">Explore SchemeSathi</a>
-      </article>
 
-      <article class="card reveal">
-        <span class="num">02</span>
-        <h3>PlaceMark</h3>
-        <p class="cat">AI-Powered Placement Co-pilot</p>
-        <p>PlaceMark is an intelligent career assistance platform designed to help college students, fresh graduates, and job seekers streamline their placement preparation and job search.</p><p>It leverages AI to analyze resumes, match candidates with relevant job opportunities, identify skill gaps, generate personalized learning roadmaps, and assist with interview preparation.</p><p>Its goal is to make the placement process smarter, more personalized, and accessible through an AI-powered multi-agent workflow.</p>
-        <ul class="tags"><li>React.js</li><li>JavaScript</li><li>Python</li><li>FastAPI</li><li>Ollama</li><li>Multi-agent AI</li><li>SQLite</li><li>PostgreSQL</li><li>PyMuPDF</li><li>pdfplumber</li><li>Git</li><li>GitHub</li><li>Vercel</li><li>Render</li></ul>
-        <a class="link" href="https://place-mark.vercel.app/" target="_blank" rel="noopener noreferrer">Explore PlaceMark</a>
-      </article>
+    <div class="projects-layout">
+      <aside class="project-rail" aria-label="Project scroll index">
+        <div class="project-rail__sticky">
+          <div class="project-rail__counter">
+            <span class="project-rail__current" id="project-current">01</span>
+            <span class="project-rail__sep">/</span>
+            <span class="project-rail__total">03</span>
+          </div>
+          <div class="project-rail__track" aria-hidden="true">
+            <div class="project-rail__fill" id="project-rail-fill"></div>
+          </div>
+          <nav class="project-rail__nav" aria-label="Jump to project">
+            <a href="#project-01" class="project-rail__link is-active" data-project="0"><span>01</span>SchemeSathi</a>
+            <a href="#project-02" class="project-rail__link" data-project="1"><span>02</span>PlaceMark</a>
+            <a href="#project-03" class="project-rail__link" data-project="2"><span>03</span>Campus Bites</a>
+          </nav>
+        </div>
+      </aside>
 
-      <article class="card reveal">
-        <span class="num">03</span>
-        <h3>Campus Bites</h3>
-        <p class="cat">Smart Real-Time Canteen Management System</p>
-        <p>Campus Bites is a smart, real-time canteen management system designed to simplify campus food ordering and management.</p><p>It provides a fast, touch-friendly interface with real-time updates, order management, sales analytics, and instant audio notifications, delivering a seamless experience for students and canteen administrators.</p>
-        <ul class="tags"><li>Java 17+</li><li>Spring Boot 3.3.4</li><li>Hibernate</li><li>Spring Data JPA</li><li>WebSocket</li><li>STOMP</li><li>SockJS</li><li>MySQL</li><li>H2</li><li>HTML5</li><li>Tailwind CSS</li><li>Vanilla JavaScript</li><li>Chart.js</li><li>Web Audio API</li></ul>
-        <a class="link" href="https://campusbites-app.vercel.app/" target="_blank" rel="noopener noreferrer">Explore Campus Bites</a>
-      </article>
+      <div class="projects-stream">
+        <article class="project-panel card is-active" id="project-01" data-index="0">
+          <div class="project-panel__bg-num" aria-hidden="true">01</div>
+          <div class="project-panel__meta">
+            <span class="num">01 / 03</span>
+            <span class="cat">Citizen-Centric Government Schemes Discovery Platform</span>
+          </div>
+          <div class="project-panel__body">
+            <h3>SchemeSathi</h3>
+            <div class="project-panel__desc">
+              <p>SchemeSathi is a citizen-centric government schemes discovery platform designed to help people easily find and access government welfare schemes they are eligible for.</p>
+              <p>It simplifies scheme discovery through personalized questionnaires, automated eligibility checking, and AI-powered information retrieval.</p>
+              <p>The platform provides verified government sources, required document details, and application guidance, making government benefits more accessible and transparent to citizens.</p>
+            </div>
+            <ul class="tags">
+              <li>React.js</li><li>Node.js</li><li>Express.js</li><li>Supabase</li><li>PostgreSQL</li><li>SerpAPI</li><li>You.com</li><li>Nexconn</li><li>Eligibility matching</li>
+            </ul>
+            <div class="project-panel__footer">
+              <a class="link" href="https://schemesathi1.netlify.app/" target="_blank" rel="noopener noreferrer">Explore SchemeSathi</a>
+              <span class="project-panel__progress" aria-hidden="true"></span>
+            </div>
+          </div>
+        </article>
 
+        <article class="project-panel card" id="project-02" data-index="1">
+          <div class="project-panel__bg-num" aria-hidden="true">02</div>
+          <div class="project-panel__meta">
+            <span class="num">02 / 03</span>
+            <span class="cat">AI-Powered Placement Co-pilot</span>
+          </div>
+          <div class="project-panel__body">
+            <h3>PlaceMark</h3>
+            <div class="project-panel__desc">
+              <p>PlaceMark is an intelligent career assistance platform designed to help college students, fresh graduates, and job seekers streamline their placement preparation and job search.</p>
+              <p>It leverages AI to analyze resumes, match candidates with relevant job opportunities, identify skill gaps, generate personalized learning roadmaps, and assist with interview preparation.</p>
+              <p>Its goal is to make the placement process smarter, more personalized, and accessible through an AI-powered multi-agent workflow.</p>
+            </div>
+            <ul class="tags">
+              <li>React.js</li><li>JavaScript</li><li>Python</li><li>FastAPI</li><li>Ollama</li><li>Multi-agent AI</li><li>SQLite</li><li>PostgreSQL</li><li>PyMuPDF</li><li>pdfplumber</li><li>Git</li><li>GitHub</li><li>Vercel</li><li>Render</li>
+            </ul>
+            <div class="project-panel__footer">
+              <a class="link" href="https://place-mark.vercel.app/" target="_blank" rel="noopener noreferrer">Explore PlaceMark</a>
+              <span class="project-panel__progress" aria-hidden="true"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-panel card" id="project-03" data-index="2">
+          <div class="project-panel__bg-num" aria-hidden="true">03</div>
+          <div class="project-panel__meta">
+            <span class="num">03 / 03</span>
+            <span class="cat">Smart Real-Time Canteen Management System</span>
+          </div>
+          <div class="project-panel__body">
+            <h3>Campus Bites</h3>
+            <div class="project-panel__desc">
+              <p>Campus Bites is a smart, real-time canteen management system designed to simplify campus food ordering and management.</p>
+              <p>It provides a fast, touch-friendly interface with real-time updates, order management, sales analytics, and instant audio notifications, delivering a seamless experience for students and canteen administrators.</p>
+            </div>
+            <ul class="tags">
+              <li>Java 17+</li><li>Spring Boot 3.3.4</li><li>Hibernate</li><li>Spring Data JPA</li><li>WebSocket</li><li>STOMP</li><li>SockJS</li><li>MySQL</li><li>H2</li><li>HTML5</li><li>Tailwind CSS</li><li>Vanilla JavaScript</li><li>Chart.js</li><li>Web Audio API</li>
+            </ul>
+            <div class="project-panel__footer">
+              <a class="link" href="https://campusbites-app.vercel.app/" target="_blank" rel="noopener noreferrer">Explore Campus Bites</a>
+              <span class="project-panel__progress" aria-hidden="true"></span>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -249,9 +228,11 @@
 <!-- LEARNING -->
 <section class="section" id="learning">
   <div class="wrap reveal">
-    <div class="sec-head">
-      <p class="label">What's next</p>
-      <h2>Always learning. Always building.</h2>
+    <div class="sec-head swiss-head">
+      <div>
+        <p class="label">04 / What's next</p>
+        <h2>Always learning. Always building.</h2>
+      </div>
       <p class="sub">What I'm exploring right now.</p>
     </div>
     <ol class="learn">
@@ -268,13 +249,13 @@
 <section class="section contact" id="contact">
   <div class="wrap reveal">
     <div class="cta">
-      <p class="label" style="justify-content:center">Get in touch</p>
+      <p class="label">05 / Get in touch</p>
       <h2>Let's build something great together.</h2>
       <p class="sub">I'm always interested in connecting with developers, collaborating on interesting projects, and exploring new opportunities.</p>
       <div class="actions">
-        <a class="btn btn-ghost" href="mailto:suyograghav328@gmail.com">Email me</a>
-        <a class="btn btn-ghost" href="https://github.com/SUYOGRAGHAV556" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/raghavsuyog/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn" href="mailto:suyograghav328@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://github.com/SUYOGRAGHAV556" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/raghavsuyog/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
   </div>
@@ -296,13 +277,6 @@
 
 <a class="back-to-top" href="#home" aria-label="Back to top" title="Back to top">↑</a>
 
-<audio id="site-music" preload="auto" loop src="music/one-piece.mp3"></audio>
-<button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play One Piece music">
-  <span aria-hidden="true">♫</span><span class="music-toggle__text">Play One Piece</span>
-</button>
-
-<script src="script.js?v=3"></script>
-<script type="module" src="temple-night.js"></script>
-<script src="intro.js"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

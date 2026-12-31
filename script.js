@@ -31,99 +31,69 @@
   });
   addEventListener('resize', () => { if (innerWidth > 860) setMenu(false); });
 
+  /* Reading progress, back-to-top, and interactive scroll-driven projects */
   const progress = $('#reading-progress');
   const backToTop = $('.back-to-top');
-  const musicTrack = $('#site-music');
-  const musicButton = $('#music-toggle');
-  const musicLabel = musicButton ? $('.music-toggle__text', musicButton) : null;
-  let userPausedMusic = false;
-  let pendingAutoPlay = false;
+  const projectPanels = $$('.project-panel');
+  const railLinks = $$('.project-rail__link');
+  const railCurrent = $('#project-current');
+  const railFill = $('#project-rail-fill');
 
-  const updateMusicButton = (status) => {
-    if (!musicTrack || !musicButton || !musicLabel) return;
-    const playing = !musicTrack.paused && !musicTrack.muted;
-    musicButton.setAttribute('aria-pressed', String(playing));
-    musicButton.setAttribute('aria-label', playing ? 'Pause One Piece music' : 'Play One Piece music');
-    musicLabel.textContent = status || (playing ? 'Pause One Piece' : 'Play One Piece');
-  };
-
-  const detachAutoPlayListeners = () => {
-    if (!pendingAutoPlay) return;
-    pendingAutoPlay = false;
-    document.removeEventListener('pointerdown', onFirstInteraction, true);
-    document.removeEventListener('keydown', onFirstInteraction, true);
-  };
-
-  const onFirstInteraction = (e) => {
-    if (musicButton && (e.target === musicButton || musicButton.contains(e.target))) {
-      detachAutoPlayListeners();
-      return;
-    }
-    detachAutoPlayListeners();
-    tryAutoPlayMusic();
-  };
-
-  const tryAutoPlayMusic = () => {
-    if (!musicTrack || !musicButton || userPausedMusic || !musicTrack.paused) return;
-    musicTrack.muted = false;
-    musicTrack.volume = 0.3;
-    musicTrack.play().then(() => {
-      detachAutoPlayListeners();
-      updateMusicButton();
-    }).catch((error) => {
-      if (error.name === 'AbortError' || error.name === 'NotAllowedError') {
-        if (!pendingAutoPlay) {
-          pendingAutoPlay = true;
-          document.addEventListener('pointerdown', onFirstInteraction, true);
-          document.addEventListener('keydown', onFirstInteraction, true);
-        }
-        return;
-      }
-      console.error('One Piece music could not be played.', error);
-      updateMusicButton('Music unavailable');
-    });
-  };
-
-  if (musicTrack && musicButton) {
-    musicButton.addEventListener('click', () => {
-      detachAutoPlayListeners();
-      if (!musicTrack.paused) {
-        userPausedMusic = true;
-        musicTrack.pause();
-        return;
-      }
-      userPausedMusic = false;
-      musicTrack.muted = false;
-      musicTrack.volume = 0.3;
-      musicTrack.play().then(() => updateMusicButton()).catch((error) => {
-        if (error.name === 'AbortError' || error.name === 'NotAllowedError') {
-          updateMusicButton('Tap to play');
-          return;
-        }
-        console.error('One Piece music could not be played.', error);
-        updateMusicButton('Music unavailable');
-      });
-    });
-    musicTrack.addEventListener('play', () => updateMusicButton());
-    musicTrack.addEventListener('pause', () => updateMusicButton());
-    musicTrack.addEventListener('error', () => {
-      if (musicTrack.error && musicTrack.error.code === 1) {
-        updateMusicButton();
-        return;
-      }
-      console.error('One Piece music failed to load.', musicTrack.error);
-      musicButton.disabled = true;
-      updateMusicButton('Music unavailable');
-    });
-
-    if (!$('#ink-intro')) {
-      tryAutoPlayMusic();
-    } else {
-      window.addEventListener('ink-intro:finished', tryAutoPlayMusic, { once: true });
-    }
-  }
   let lastProgress = -1;
-  const onScroll = () => {
+  let activeProjectIdx = -1;
+  let rafId = 0;
+
+  const updateProjectScroll = () => {
+    if (!projectPanels.length) return;
+    const vh = innerHeight || 1;
+    const center = vh * 0.5;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+
+    projectPanels.forEach((panel, idx) => {
+      const rect = panel.getBoundingClientRect();
+      const total = vh + rect.height;
+      const rawP = (vh - rect.top) / Math.max(1, total);
+      const p = Math.min(1, Math.max(0, rawP));
+
+      const panelCenter = rect.top + rect.height * 0.5;
+      const dist = Math.abs(panelCenter - center);
+      const focus = Math.max(0, 1 - dist / (vh * 0.75));
+
+      if (!reduced) {
+        panel.style.setProperty('--p', p.toFixed(4));
+        panel.style.setProperty('--focus', focus.toFixed(4));
+      } else {
+        panel.style.setProperty('--p', '0.5');
+        panel.style.setProperty('--focus', '1');
+      }
+
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+
+    if (bestIdx !== activeProjectIdx) {
+      activeProjectIdx = bestIdx;
+      projectPanels.forEach((panel, idx) => panel.classList.toggle('is-active', idx === bestIdx));
+      railLinks.forEach((link, idx) => {
+        const active = idx === bestIdx;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+      if (railCurrent) {
+        railCurrent.textContent = String(bestIdx + 1).padStart(2, '0');
+      }
+      if (railFill) {
+        railFill.style.transform = `scaleX(${(bestIdx + 1) / projectPanels.length})`;
+      }
+    }
+  };
+
+  const onScrollFrame = () => {
+    rafId = 0;
     nav.classList.toggle('scrolled', scrollY > 10);
     const scrollable = document.documentElement.scrollHeight - innerHeight;
     const value = scrollable > 0 ? Math.round((scrollY / scrollable) * 100) : 0;
@@ -133,10 +103,16 @@
       lastProgress = value;
     }
     backToTop.classList.toggle('visible', scrollY > 500);
+    updateProjectScroll();
   };
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
+
+  const scheduleScroll = () => {
+    if (!rafId) rafId = requestAnimationFrame(onScrollFrame);
+  };
+
+  addEventListener('scroll', scheduleScroll, { passive: true });
+  addEventListener('resize', scheduleScroll, { passive: true });
+  onScrollFrame();
 
   /* Active section tracking */
   const links = $$('.menu li a');
@@ -159,7 +135,7 @@
   }, { threshold: .08 });
   $$('.reveal').forEach(el => io.observe(el));
 
-  /* Card spotlight follows the cursor */
+  /* Monochrome cursor spotlight on project panels */
   $$('.card').forEach(c => c.addEventListener('pointermove', e => {
     const b = c.getBoundingClientRect();
     c.style.setProperty('--mx', (e.clientX - b.left) + 'px');
