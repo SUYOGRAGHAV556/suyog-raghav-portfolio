@@ -164,20 +164,4 @@
     terminalObserver.observe(profileCode.closest('.profile-terminal'));
   }
 
-  /* Role-changing text */
-  const roleEl = $('#role');
-  const roles = ['Software Developer', 'Backend Developer', 'AI Enthusiast', 'Computer Engineering Student'];
-  if (reduced) { roleEl.textContent = roles[0]; return; }
-  roleEl.textContent = roles[0];
-  let r = 0, i = roles[0].length, deleting = true;
-  const tick = () => {
-    const word = roles[r];
-    i += deleting ? -1 : 1;
-    roleEl.textContent = word.slice(0, i);
-    let delay = deleting ? 40 : 85;
-    if (!deleting && i === word.length) { deleting = true; delay = 1600; }
-    else if (deleting && i === 0) { deleting = false; r = (r + 1) % roles.length; delay = 350; }
-    setTimeout(tick, delay);
-  };
-  setTimeout(tick, 1600);
 })();
