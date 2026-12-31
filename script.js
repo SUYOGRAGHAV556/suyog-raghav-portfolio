@@ -142,6 +142,28 @@
     c.style.setProperty('--my', (e.clientY - b.top) + 'px');
   }));
 
+  /* Type the JavaScript profile when its terminal enters view */
+  const profileCode = $('#profile-code');
+  if (profileCode && !reduced) {
+    const source = profileCode.textContent;
+    profileCode.textContent = '';
+    let typed = 0;
+    const startTyping = () => {
+      const timer = setInterval(() => {
+        typed += 1;
+        profileCode.textContent = source.slice(0, typed);
+        if (typed >= source.length) clearInterval(timer);
+      }, 22);
+    };
+    const terminalObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        terminalObserver.disconnect();
+        startTyping();
+      }
+    }, { threshold: .35 });
+    terminalObserver.observe(profileCode.closest('.profile-terminal'));
+  }
+
   /* Role-changing text */
   const roleEl = $('#role');
   const roles = ['Software Developer', 'Backend Developer', 'AI Enthusiast', 'Computer Engineering Student'];
